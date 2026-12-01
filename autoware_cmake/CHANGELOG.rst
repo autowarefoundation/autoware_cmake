@@ -2,6 +2,12 @@
 Changelog for package autoware_cmake
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.5.0 (2026-12-01)
+------------------
+* fix(autoware_cmake): skip INTERFACE libraries in the library export and install (`#54 <https://github.com/autowarefoundation/autoware_cmake/issues/54>`_)
+* feat(autoware_cmake): export libraries as CMake targets with EXPORT_LIBRARY_TARGETS (`#53 <https://github.com/autowarefoundation/autoware_cmake/issues/53>`_)
+* Contributors: Mete Fatih Cırıt
+
 1.4.0 (2026-06-23)
 ------------------
 * fix(autoware_cmake): remove workaround, fixed in https://github.com/ros2/tinyxml2_vendor/pull/23 (`#30 <https://github.com/autowarefoundation/autoware_cmake/issues/30>`_)
