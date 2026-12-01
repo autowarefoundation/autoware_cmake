@@ -2,8 +2,8 @@
 Changelog for package autoware_cmake
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.5.0 (2026-12-01)
+------------------
 * fix(autoware_cmake): skip INTERFACE libraries in the library export and install (`#54 <https://github.com/autowarefoundation/autoware_cmake/issues/54>`_)
 * feat(autoware_cmake): export libraries as CMake targets with EXPORT_LIBRARY_TARGETS (`#53 <https://github.com/autowarefoundation/autoware_cmake/issues/53>`_)
   * feat(autoware_cmake): export libraries as CMake targets with EXPORT_LIBRARY_TARGETS
