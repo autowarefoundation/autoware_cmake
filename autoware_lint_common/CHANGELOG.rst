@@ -2,6 +2,9 @@
 Changelog for package autoware_lint_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 1.4.0 (2026-06-23)
 ------------------
 
