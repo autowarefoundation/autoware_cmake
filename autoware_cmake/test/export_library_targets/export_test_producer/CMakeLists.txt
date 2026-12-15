@@ -24,6 +24,7 @@ include("${AUTOWARE_AMENT_AUTO_PACKAGE_FILE}")
 get_filename_component(autoware_cmake_DIR "${AUTOWARE_AMENT_AUTO_PACKAGE_FILE}" DIRECTORY)
 add_library(opencv_viz INTERFACE IMPORTED)
 add_library(VTK::jsoncpp INTERFACE IMPORTED)
+add_library(JsonCpp::JsonCpp INTERFACE IMPORTED)
 
 ament_auto_add_library(${PROJECT_NAME} SHARED src/producer.cpp)
 # The same folder as above, with a trailing slash, as some packages add it

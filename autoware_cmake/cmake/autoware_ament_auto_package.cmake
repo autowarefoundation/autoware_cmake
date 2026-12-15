@@ -146,7 +146,7 @@ macro(autoware_ament_auto_package)
       # cSpell:ignore jsoncpp
       if(TARGET opencv_viz AND TARGET VTK::jsoncpp)
         list(APPEND ${PROJECT_NAME}_CONFIG_EXTRAS_POST
-          "${autoware_cmake_DIR}/resolve_vtk_jsoncpp.cmake")
+          "${autoware_cmake_DIR}/find_vtk_jsoncpp.cmake")
       endif()
     endif()
   endif()
