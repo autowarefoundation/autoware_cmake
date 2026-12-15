@@ -39,7 +39,7 @@ macro(autoware_package)
 
   # PCL 1.14 propagates -fopenmp globally, causing Eigen
   # to spin-wait with OpenMP threads and starve other callbacks.
-  # cspell:ignore DEIGEN DONT
+  # cspell:ignore DEIGEN DONT jsoncpp
   add_compile_definitions(EIGEN_DONT_PARALLELIZE)
 
   # Ignore unnecessary CMake warnings
@@ -61,6 +61,9 @@ macro(autoware_package)
   find_package(ament_cmake_auto REQUIRED)
 
   ament_auto_find_build_dependencies()
+
+  # Some consumers find OpenCV or PCL after autoware_package().
+  ament_register_extension("ament_package" "autoware_cmake" "resolve_vtk_jsoncpp.cmake")
 
   # Set common system includes
   include_directories(SYSTEM
