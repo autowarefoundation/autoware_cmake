@@ -19,6 +19,12 @@ find_package(ament_cmake_auto REQUIRED)
 ament_auto_find_build_dependencies()
 include("${AUTOWARE_AMENT_AUTO_PACKAGE_FILE}")
 
+# Simulate the targets present when PCL loads part of VTK alongside OpenCV.
+# cSpell:ignore jsoncpp
+get_filename_component(autoware_cmake_DIR "${AUTOWARE_AMENT_AUTO_PACKAGE_FILE}" DIRECTORY)
+add_library(opencv_viz INTERFACE IMPORTED)
+add_library(VTK::jsoncpp INTERFACE IMPORTED)
+
 ament_auto_add_library(${PROJECT_NAME} SHARED src/producer.cpp)
 # The same folder as above, with a trailing slash, as some packages add it
 target_include_directories(${PROJECT_NAME} PUBLIC include/)

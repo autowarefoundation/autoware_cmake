@@ -141,6 +141,13 @@ macro(autoware_ament_auto_package)
         RUNTIME DESTINATION bin
       )
       ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
+
+      # Consumers load these targets in a separate CMake project, after dependency discovery.
+      # cSpell:ignore jsoncpp
+      if(TARGET opencv_viz AND TARGET VTK::jsoncpp)
+        list(APPEND ${PROJECT_NAME}_CONFIG_EXTRAS_POST
+          "${autoware_cmake_DIR}/resolve_vtk_jsoncpp.cmake")
+      endif()
     endif()
   endif()
 
