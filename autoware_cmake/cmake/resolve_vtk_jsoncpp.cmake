@@ -14,6 +14,6 @@
 
 # cSpell:ignore jsoncpp
 # PCL loads a subset of VTK. OpenCV's viz module also needs VTK's JsonCpp dependency.
-if(TARGET opencv_viz AND TARGET VTK::jsoncpp AND NOT TARGET JsonCpp::JsonCpp)
-  find_package(jsoncpp QUIET CONFIG)
+if(TARGET opencv_viz)
+  include("${CMAKE_CURRENT_LIST_DIR}/find_vtk_jsoncpp.cmake")
 endif()

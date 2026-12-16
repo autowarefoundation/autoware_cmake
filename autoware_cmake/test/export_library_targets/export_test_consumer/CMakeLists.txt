@@ -16,7 +16,19 @@ cmake_minimum_required(VERSION 3.14)
 project(export_test_consumer CXX)
 
 find_package(ament_cmake_auto REQUIRED)
+
+# Use a local JsonCpp config so this also tests the lookup on systems without VTK.
+# cSpell:ignore jsoncpp
+add_library(VTK::jsoncpp INTERFACE IMPORTED)
+set(jsoncpp_DIR "${CMAKE_CURRENT_BINARY_DIR}")
+file(WRITE "${jsoncpp_DIR}/jsoncppConfig.cmake" "add_library(JsonCpp::JsonCpp INTERFACE IMPORTED)\n")
+
 ament_auto_find_build_dependencies()
+# The consumer loads OpenCV after it imports the producer.
+add_library(opencv_viz INTERFACE IMPORTED)
+if(NOT TARGET JsonCpp::JsonCpp)
+  message(FATAL_ERROR "The installed producer did not resolve the VTK dependency on JsonCpp")
+endif()
 include("${AUTOWARE_AMENT_AUTO_PACKAGE_FILE}")
 
 # mrt_cmake_modules sets this, so imported targets do not give system headers by default.
